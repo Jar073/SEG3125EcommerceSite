@@ -1,111 +1,715 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
+/*main global body*/
 body {
   margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+  padding: 0;
   box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/*body wrapper*/
+.app-wrapper {
+  font-family: "Calibri";
+  min-height: 100vh;
+  background-color: #ffffff;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+/*header*/
+.top-header {
+  display: flex;
+  /*make space between items*/
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 25px;
+  /*im trying to use borders more since they look nice --> nicer color transition*/
+  border-bottom: 1px solid #cccccc;
+  background-color: #ffffff;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+
+.logo-image {
+  width: 80px;
+  height: 70px;
+  /*fit image within box*/
+  object-fit: contain;
   border-radius: 4px;
-  color: var(--text-h);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.store-info {
+  display: flex;
+  flex-direction: column;
 }
+
+.store-name {
+  font-family: "Times New Roman";
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #000000;
+}
+
+.store-sub {
+  color: #333333;
+}
+
+/*search bar, assisted generation*/
+.search-bar {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  max-width: 520px;
+  margin: 0 25px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 11px 45px 11px 16px;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  background-color: #ffffff;
+}
+
+.search-glass {
+/*absolute within the div not the screen*/
+  position: absolute;
+  right: 14px;
+  width: 25px;
+  height: 20px;
+  opacity: 0.7;
+}
+
+
+/*shopping cart on the nav bar, generation modified*/
+.cart-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #2f74d4;
+  border: none;
+  border-radius: 8px;
+  padding: 0 16px;
+  min-width: 115px;
+  height: 46px;
+  cursor: pointer;
+}
+
+.cart-image-holder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.shopping-cart-image {
+  width: 48px;
+  height: 48px;
+}
+
+.cart-num-display {
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 1.1rem;
+  font-weight: bold;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
+}
+
+
+
+
+/*nav bar*/
+.navbar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2f74d4;
+  color: #ffffff;
+  padding: 0 30px;
+  height: 52px;
+}
+
+.aisle-tab {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  height: 100%;
+}
+
+/*The grocery name thing*/
+.dropdown-button {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  height: 100%;
+  padding: 0 5px;
+}
+
+/*the actual arrow*/
+.dropdown-arrow {
+  font-size: 0.8rem;
+  margin-left: 6px;
+}
+
+/*assisted generation --> groceries drop down list*/
+.dropdown-menu {
+  position: absolute;
+  top: 52px;
+  left: 25px;
+  background-color: #dddddd;
+  color: #000000;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  width: 240px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+  z-index: 2000;
+  border: 1px solid #bbbbbb;
+}
+
+/*the items in the list*/
+.dropdown-item {
+  padding: 11px 22px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  border-bottom: 1px solid #cccccc;;
+}
+
+
+/*the actual arrow*/
+.deals-tab {
+  font-size: 1.15rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/*nav bar support drop down*/
+.customer-support-tab {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.support-dropdown {
+  font-size: 1.15rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+}
+
+/*modified version of aisle tab --> wonder if I could've grouped them better i went with more class = better since thats how most websites seem to be formatted lol*/
+.support-menu {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  background-color: #ffffff;
+  color: #333333;
+  padding: 14px 18px;
+  width: 230px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+  border: 1px solid #cccccc;
+  border-radius: 0 0 4px 4px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/*the bold contact information, rem needed so the font doesnt go weird*/
+.support-item-header {
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #000000;
+  margin-bottom: 2px;
+}
+
+.support-item-text {
+  font-size: 0.9rem;
+  color: #555555;
+}
+
+/*card item grid*/
+.main-catalog {
+  padding: 35px 45px;
+}
+
+/*the title that appears on each aisle, as well as in checkout*/
+.aisle-title {
+  font-family: "Times New Roman";
+  font-size: 1.8rem;
+  color: #333333;
+  margin-bottom: 25px;
+  /*use eeeeee instead of pure white ffffff since it pops more somehow*/
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 12px;
+}
+
+/*generated/taken from prior assignment*/
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+/*item/product cards --> assisted generation*/
+.product-card {
+  /*555555 was too harsh*/
+  border: 1px solid #bbbbbb;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/*contain the image*/
+.image-container {
+  padding: 15px;
+  /*use fafafa (slightly darker white) if the image doesnt load/fit properly*/
+  background-color: #fafafa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.product-image {
+  width: 100%;
+  height: 165px;
+  vertical-align: middle;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.card-details {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  flex-grow: 1;
+}
+
+/*you'll never believe what product name does*/
+.product-name {
+  margin: 0 0 12px 0;
+  font-size: 1.15rem;
+  color: #000000;
+  font-weight: bold;
+}
+
+/*price container*/
+.price-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: auto;
+}
+
+.product-price {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #000000;
+}
+
+/*if the item on sale it makes the sale price red*/
+.product-price.sale {
+  color: #e70d0d;
+}
+
+/*if the item on sale it cross out the old price in gray*/
+.original-price-crossed {
+  margin: 0;
+  font-size: 0.9rem;
+  text-decoration: line-through;
+  /*i am learning that when in doubt just try random numbers/letters till you get a good shade*/
+  color: #888888;
+}
+
+/*non cart added plus button - generated*/
+.plus-button {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #2f74d4;
+  color: #ffffff;
+  border: none;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+/*checkout page container --> mainly generated*/
+.checkout-page-container {
+  padding: 35px 45px;
+}
+
+.checkout-content-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.checkout-items-list {
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 10px 20px;
+}
+
+/*generated*/
+.checkout-item-row {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #eeeeee;
+  gap: 20px;
+}
+
+/*generated*/
+.checkout-item-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border: 1px solid #eeeeee;
+  border-radius: 4px;
+}
+
+/*generated*/
+.checkout-item-details {
+  flex: 2;
+}
+
+/*generated*/
+.checkout-item-details h4 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+}
+
+/*generated*/
+.item-unit-price {
+  margin: 0;
+  color: #666666;
+  font-size: 0.9rem;
+}
+
+/*generated*/
+.item-subtotal-price {
+  flex: 1;
+  text-align: right;
+  font-weight: bold;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/*item card control --> mostly generated, I was struggling to make it look right*/
+.amount-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #2f74d4;
+  color: #ffffff;
+  border-radius: 20px;
+  width: 100px;
+  height: 34px;
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+
+.amount-controls.card-position {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+}
+
+.amount-control-button {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  width: 26px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-amount {
+  font-size: 0.95rem;
+  font-weight: bold;
+  user-select: none;
+}
+
+.hidden-borders {
+  border: none !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.framed-capsule-card {
+  border: 1px solid #7c7c7c !important;
+  border-radius: 16px !important;
+  padding: 16px 24px !important;
+  box-shadow: none !important;
+}
+
+/*generated --> but these are for all the specialized fonts and text types*/
+.font-times {
+  font-family: "Times New Roman", "Times", serif !important;
+}
+
+.font-bold {
+  font-weight: bold !important;
+}
+
+.large-text {
+  font-size: 1.25rem !important;
+}
+
+.background-grey {
+  background-color: #aeaeae !important;
+}
+
+/*summary is also generated*/
+.order-summary-invoice-card.custom-wireframe {
+  border: 1px solid #7c7c7c !important;
+  border-radius: 0px !important;
+  background: #ffffff !important;
+  padding: 16px 20px !important;
+}
+
+.order-summary-invoice-card.custom-wireframe h3 {
+  font-family: "Calibri", "Arial", sans-serif;
+  font-size: 1.3rem;
+  font-weight: bold;
+  border-bottom: 1px solid #000000;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.space-aligned {
+  display: grid !important;
+  grid-template-columns: 140px 1fr !important;
+  margin-bottom: 8px !important;
+  font-size: 1.15rem !important;
+}
+
+.right-align {
+  text-align: right;
+  padding-right: 10px;
+}
+
+.process-checkout-action-btn {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+}
+
+/*generated but for the controls*/
+.pill-blue-btn {
+  background-color: #2f74d4 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  font-family: "Calibri", "Arial", sans-serif;
+  font-size: 1.15rem !important;
+  padding: 10px !important;
+  margin-top: 24px !important;
+  font-weight: bold;
+}
+
+/*form background --> modified from section above*/
+.form-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5000;
+}
+
+/*box to contain the form*/
+.form-box {
+  background: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  padding: 30px;
+  width: 480px;
+  max-width: 90%;
+  position: relative;
+}
+
+/*text box for the form*/
+.feedback-form-box {
+  background: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 0px;
+  padding: 40px;
+  width: 600px;
+  max-width: 95%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/*the x on the corner of both the checkout and feedback*/
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #888888;
+}
+
+/*hover to look pretty*/
+.close-button:hover {
+  color: #000000;
+}
+
+/*generated used to display the selected option from checkout to the feedback form*/
+.checkout-form-element,
+.feedback-form-element {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+/*generated used to display the selected option from checkout to the feedback form*/
+.checkout-form-element label,
+.feedback-form-element label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/*generated used to display the selected option from checkout to the feedback form*/
+.checkout-form-element input, 
+.checkout-form-element select,
+.feedback-form-element textarea {
+  padding: 10px;
+  border: 1px solid #999999;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/*modifed from a part above --> its the confirm order button*/
+.confirm-order-button {
+  background-color: #2f74d4;
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/*text element for the feedback page*/
+.feedback-heading {
+  font-family: "Calibri";
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #000000;
+  margin: 0 0 35px 0;
+}
+
+/*text element for the feedback page*/
+.feedback-text {
+  font-family: "Calibri";
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: #000000;
+  margin: 0 0 35px 0;
+}
+
+/*text element for the feedback page*/
+.feedback-subtext {
+  font-family: "Calibri";
+  font-size: 1.35rem;
+  color: #000000;
+  margin: 0 0 10px 0;
+}
+
+/*feedback container section*/
+.feedback-section {
+  margin-top: 30px;
+  border-top: 1px solid #7c7c7c;
+  padding-top: 24px;
+  text-align: left;
+}
+
+/*Actual text area of the feedback section - assisted generation*/
+.simple-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #333333;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  box-sizing: border-box;
+  margin-top: 6px;
+  resize: vertical;
+}
+
+/*very little assisted generation --> closer to bug fixing of why this wasnt rendering properly (it needed the complete-btn)*/
+.submit-feedback-button.complete-btn {
+  background-color: #2f74d4;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 14px;
+  width: 100%;
+}
+
+/*hover button*/
+.submit-feedback-button.complete-btn:hover {
+  background-color: #1a52a2;
+}
+
+/*I went a little overboard with marking things as generated, even if it was a quick search and i used parts from the auto summary i marked it as generated*/
+/*and even then if it was a seperate section which reused some styles I noted it as generated just to be safe*/
